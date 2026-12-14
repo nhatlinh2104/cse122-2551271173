@@ -1,47 +1,112 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Công nghệ dầu gội dưỡng tóc mới - Double Rich</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <article class="khung-km">
-    <header>
-      <h1>Công nghệ dầu gội dưỡng tóc mới</h1>
-    </header>
+* {
+  box-sizing: border-box;
+}
 
-    <div class="dai-phu">TỎA SÁNG CÙNG DOUBLE RICH</div>
+body {
+  margin: 0;
+  padding: 28px 16px;
+  background-color: #e5e7eb;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111827;
+}
 
-    <div class="noi-dung">
-      <div class="o-trong"></div>
+.khung-km {
+  max-width: 860px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
 
-      <div class="vach-ngan"></div>
+header {
+  background-color: #c8102e;
+  color: #ffffff;
+  padding: 14px;
+  text-align: center;
+}
 
-      <section class="cot-phai">
-        <img src="images/DoubleRich.jpg" alt="Dầu gội Double Rich mới" class="anh-sp">
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
 
-        <h2>Sản phẩm khuyến mãi</h2>
-        <ul>
-          <li>Dầu gội Double Rich mới 200ml, 400ml có tem khuyến mãi.</li>
-        </ul>
+.dai-phu {
+  background-color: #fbe3e8;
+  color: #c8102e;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 7px;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
 
-        <h2>Đối tượng tham gia</h2>
-        <ul>
-          <li>Áp dụng cho tất cả người tiêu dùng cuối cùng mua sản phẩm khuyến mãi.</li>
-          <li>Không áp dụng cho nhân viên, nhà phân phối, đại lý và các cá nhân kinh doanh sản phẩm của công ty.</li>
-        </ul>
-      </section>
+.noi-dung {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  padding: 22px 24px 28px;
+  column-gap: 20px;
+  row-gap: 18px;
+}
 
-      <section class="cot-trai">
-        <h2>Cách thức nhận giải</h2>
-        <ul>
-          <li><strong>Giải khuyến khích:</strong> đổi quà tại cửa hàng bán lẻ toàn quốc, từ 15/06/2005 đến 17h ngày 12/08/2005.</li>
-          <li><strong>Giải đặc biệt, nhất, nhì:</strong> cắt mã vạch trên chai dầu gội, gửi kèm phiếu trúng thưởng về văn phòng công ty trước ngày 31/07/2005 (theo dấu bưu điện).</li>
-        </ul>
-      </section>
-    </div>
-  </article>
-</body>
-</html>
+.vach-ngan {
+  background-color: #dcdcdc;
+  width: 1px;
+  height: 100%;
+}
+
+.anh-sp {
+  float: right;
+  width: 155px;
+  height: auto;
+  margin: 0 0 10px 14px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #c8102e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid #c8102e;
+  flex-shrink: 0;
+}
+
+.cot-phai h2:not(:first-of-type) {
+  margin-top: 14px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #111827;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .noi-dung {
+    grid-template-columns: 1fr;
+  }
+
+  .o-trong,
+  .vach-ngan {
+    display: none;
+  }
+}
