@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng kết quả học tập</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-1 py-7">
+  <div class="container">
+    <div class="card shadow-sm">
+      <div class="card-body p-7">
+        <!-- Thanh tiêu đề & huy hiệu học kỳ -->
+        <div class="d-flex justify-content-between align-items-center mb-5">
+          <h4 class="fw-bold mb-0">Bảng kết quả học tập</h4>
+          <span class="badge badge-lg theme-primary">Học kỳ 2 - 2026</span>
+        </div>
+
+        <!-- Bảng dữ liệu đáp ứng -->
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle">
+            <thead data-bs-theme="dark">
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Mã SV</th>
+                <th scope="col">Họ và tên</th>
+                <th scope="col">Lớp</th>
+                <th scope="col">Điểm TB</th>
+                <th scope="col">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>2251172001</td>
+                <td>Nguyễn Văn An</td>
+                <td>64KTPM1</td>
+                <td>8.6</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>2251172002</td>
+                <td>Trần Thị Bình</td>
+                <td>64KTPM1</td>
+                <td>7.9</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>2251172003</td>
+                <td>Lê Hoàng Cường</td>
+                <td>64KTPM2</td>
+                <td>6.5</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>2251172004</td>
+                <td>Phạm Minh Dũng</td>
+                <td>64KTPM2</td>
+                <td>4.2</td>
+                <td><span class="badge theme-warning">Thi lại</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>2251172005</td>
+                <td>Hoàng Thu Hà</td>
+                <td>64CNTT1</td>
+                <td>9.1</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Thanh phân trang -->
+        <nav aria-label="Phân trang bảng kết quả học tập" class="mt-4">
+          <ul class="pagination justify-content-center mb-0" id="paginationList">
+            <li class="page-item disabled" id="prevPage">
+              <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Trước</a>
+            </li>
+            <li class="page-item active" data-page="1">
+              <a class="page-link" href="#" aria-current="page">1</a>
+            </li>
+            <li class="page-item" data-page="2">
+              <a class="page-link" href="#">2</a>
+            </li>
+            <li class="page-item" data-page="3">
+              <a class="page-link" href="#">3</a>
+            </li>
+            <li class="page-item" id="nextPage">
+              <a class="page-link" href="#">Sau</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    const paginationList = document.getElementById('paginationList');
+    const pageItems = paginationList.querySelectorAll('.page-item[data-page]');
+    const prevPage = document.getElementById('prevPage');
+    const nextPage = document.getElementById('nextPage');
+
+    function setActivePage(pageNum) {
+      pageItems.forEach((item) => {
+        const link = item.querySelector('.page-link');
+        if (Number(item.dataset.page) === pageNum) {
+          item.classList.add('active');
+          link.setAttribute('aria-current', 'page');
+        } else {
+          item.classList.remove('active');
+          link.removeAttribute('aria-current');
+        }
+      });
+
+      if (pageNum <= 1) {
+        prevPage.classList.add('disabled');
+        prevPage.querySelector('.page-link').setAttribute('aria-disabled', 'true');
+      } else {
+        prevPage.classList.remove('disabled');
+        prevPage.querySelector('.page-link').removeAttribute('aria-disabled');
+      }
+
+      if (pageNum >= pageItems.length) {
+        nextPage.classList.add('disabled');
+        nextPage.querySelector('.page-link').setAttribute('aria-disabled', 'true');
+      } else {
+        nextPage.classList.remove('disabled');
+        nextPage.querySelector('.page-link').removeAttribute('aria-disabled');
+      }
+    }
+
+    paginationList.addEventListener('click', (e) => {
+      const link = e.target.closest('.page-link');
+      if (!link) return;
+      e.preventDefault();
+
+      const parentItem = link.closest('.page-item');
+      if (parentItem.classList.contains('disabled')) return;
+
+      const currentActive = paginationList.querySelector('.page-item.active');
+      const currentPage = currentActive ? Number(currentActive.dataset.page) : 1;
+
+      if (parentItem.id === 'prevPage') {
+        setActivePage(Math.max(1, currentPage - 1));
+      } else if (parentItem.id === 'nextPage') {
+        setActivePage(Math.min(pageItems.length, currentPage + 1));
+      } else if (parentItem.dataset.page) {
+        setActivePage(Number(parentItem.dataset.page));
+      }
+    });
+  </script>
+</body>
+</html>
