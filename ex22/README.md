@@ -1,24 +1,53 @@
 # Bài 22 – Chế độ Tối / Sáng
 
-## Giới thiệu
+## 1. Giới thiệu
 
-Chuyển đổi giao diện tối và sáng bằng CSS Variables và JavaScript.
+Đây là bài thực hành số 22 thuộc học phần CSE122.
+Trang thử nghiệm chế độ giao diện tối và sáng.
+CSS Variables lưu các giá trị màu dùng cho giao diện.
+JavaScript xử lý thao tác chuyển chế độ.
+Hiệu ứng chuyển màu giúp quan sát sự thay đổi giữa hai chế độ.
 
-## Cấu trúc thư mục
+## 2. Cấu trúc thư mục
 
-- `index.html` chứa nội dung trang.
-- `css/style.css` định dạng giao diện.
-- `js/script.js` xử lý tương tác.
+```text
+cse122-2551271173/
+├── ex22/
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js
+│   └── README.md
+└── screenshots/
+    └── ex22.png
+```
 
-## Cách chạy
+## 3. Công nghệ sử dụng
 
-Mở `ex22/index.html` bằng trình duyệt.
-Có thể dùng Live Server trong Visual Studio Code.
+- HTML5: xây dựng cấu trúc và nội dung trang web.
+- CSS3: định dạng bố cục, màu sắc và kiểu chữ.
+- JavaScript: xử lý các chức năng tương tác của trang.
+- Visual Studio Code: soạn thảo mã nguồn.
+- Live Server: chạy trang web trên trình duyệt khi chỉnh sửa (tùy chọn).
 
-## Công nghệ
+## 4. Cách chạy chương trình
 
-HTML5 và CSS cùng JavaScript.
+1. Tải hoặc clone repository về máy.
+2. Mở thư mục repository bằng Visual Studio Code.
+3. Mở trực tiếp tệp `ex22/index.html` bằng trình duyệt.
+4. Hoặc cài Live Server, nhấn chuột phải vào `ex22/index.html`.
+5. Chọn **Open with Live Server** để xem kết quả.
 
-## Tác giả
+## 5. Tác giả và liên hệ
 
-[nhatlinh2104](https://github.com/nhatlinh2104)
+- Tác giả: Nhật Linh
+- GitHub: [nhatlinh2104](https://github.com/nhatlinh2104)
+- Repository: https://github.com/nhatlinh2104/cse122-2551271173
+
+## 6. Ảnh chụp màn hình kết quả
+
+Ảnh giao diện bài 22 được lưu tại `screenshots/ex22.png`.
+Mở trang `ex22/index.html` để xem giao diện và thử các chức năng của bài.
+
+![Kết quả bài 22](../screenshots/ex22.png)
