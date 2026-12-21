@@ -12,12 +12,11 @@ Trang được thiết kế đơn giản, dễ đọc và có hỗ trợ màn h�
 cse122-2551271173/
 ├── ex01/
 │   ├── index.html
-│   └── css/
-│       └── style.css
-├── screenshots/
-│   └── ex01.png
-├── .gitignore
-└── README.md
+│   ├── css/
+│   │   └── style.css
+│   └── README.md
+└── screenshots/
+    └── ex01.png
 ```
 
 ## 3. Công nghệ sử dụng
@@ -38,9 +37,6 @@ cse122-2551271173/
 - Repository: https://github.com/nhatlinh2104/cse122-2551271173
 
 ## 6. Ảnh chụp màn hình kết quả
-Sau khi chạy trang web, chụp ảnh giao diện hoàn chỉnh và lưu tại:
-`screenshots/ex01.png`
+Ảnh giao diện hoàn chỉnh được lưu tại `screenshots/ex01.png`.
 
-Ảnh sẽ được hiển thị tại đây khi tệp ảnh đã được thêm vào repository:
-
-![Kết quả bài 01](screenshots/ex01.png)
+![Kết quả bài 01](../screenshots/ex01.png)
